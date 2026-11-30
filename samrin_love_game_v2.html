@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Samrin ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b16;color:#fff;font-family:system-ui,Arial;overflow:hidden}
+#scene{height:100svh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#42405b 0,#17182b 48%,#080a13 100%);position:relative}
+.museum{width:min(94vw,760px);height:min(78vh,560px);position:relative;background:linear-gradient(#f5eee5,#e9dfd4);border:12px solid #272536;box-shadow:0 0 0 3px #8d8291,0 25px 80px #0009;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#463b43}
+.museum:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 145px,#d6c9c1 147px 150px);opacity:.4}
+.museum:after{content:"";position:absolute;bottom:0;left:0;right:0;height:20%;background:linear-gradient(#d8c9bd,#b8a99e);border-top:5px solid #a9978e}
+h1{position:absolute;top:7%;z-index:2;font-family:Georgia,serif;font-size:clamp(22px,4vw,36px);font-weight:500;text-align:center}
+.subtitle{position:absolute;top:18%;z-index:2;font-size:13px;letter-spacing:3px;color:#90777d}
+.characters{position:absolute;z-index:3;bottom:15%;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(30px,12vw,100px)}
+.person{width:90px;height:190px;position:relative;transform-origin:bottom;filter:drop-shadow(0 8px 5px #55494a55)}
+.head{position:absolute;width:58px;height:64px;border-radius:48% 48% 45% 45%;background:#d9a17f;top:0;left:16px;border:2px solid #533d3b}
+.hair{position:absolute;width:62px;height:35px;background:#30242a;top:-5px;left:14px;border-radius:50% 50% 15% 15%;z-index:2}
+.body{position:absolute;top:62px;left:19px;width:52px;height:83px;border-radius:15px 15px 7px 7px;background:#d65f80}
+.arm{position:absolute;top:70px;left:7px;width:17px;height:75px;background:#d9a17f;border-radius:12px;transform:rotate(12deg)}
+.leg{position:absolute;top:137px;left:25px;width:17px;height:57px;background:#262c42;border-radius:10px}
+.leg.two{left:49px}
+.girl .body{background:#f1f0f4}.girl .hair{height:60px;border-radius:45% 45% 25% 25%}
+.girl .leg{background:#eee8e8}
+.boy.kneel{transform:translateY(27px) rotate(-8deg) scale(.93)}
+.boy.kneel .leg{transform:rotate(85deg);top:145px;left:10px}
+.boy.kneel .leg.two{transform:rotate(5deg);top:137px;left:48px}
+.boy.kneel .arm{transform:rotate(-55deg);top:67px;left:57px}
+.ring{position:absolute;top:96px;left:80px;font-size:26px;animation:float 1.3s infinite alternate}
+@keyframes float{to{transform:translateY(-12px) scale(1.15)}}
+.panel{position:absolute;z-index:5;bottom:7%;left:50%;transform:translateX(-50%);width:min(90%,480px);text-align:center;background:#fffaf5ed;color:#493b43;border-radius:18px;padding:18px 16px;box-shadow:0 8px 30px #0003}
+.panel h2{font:24px Georgia;margin:0 0 8px}.panel p{margin:4px 0 12px}
+button{border:0;border-radius:30px;padding:12px 28px;font-size:17px;font-weight:700;cursor:pointer;margin:5px}
+.yes{background:#d94370;color:white;box-shadow:0 5px 0 #a72b50}.no{background:#eee5e6;color:#65545c}
+#start{position:absolute;inset:0;z-index:10;background:linear-gradient(140deg,#171426,#4c2944);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
+#start h1{position:static;font-size:clamp(32px,7vw,54px);color:#ffe8f0}
+#start p{max-width:430px;color:#f5dce7;line-height:1.6}
+#start button{background:#f05a88;color:white;padding:15px 38px}
+#final{display:none;position:absolute;inset:0;z-index:8;background:#100d1bea;align-items:center;justify-content:center;text-align:center;padding:25px}
+#final h2{font:clamp(32px,7vw,54px) Georgia;color:#ffb6cf}
+#final p{font-size:19px;line-height:1.6}
+.heart{position:absolute;bottom:-40px;color:#ff6f9e;animation:rise 5s linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-height:650px){.museum{height:75vh}.person{transform:scale(.78);transform-origin:bottom}.characters{bottom:18%}.panel{padding:10px}.panel h2{font-size:19px}}
+</style></head>
+<body>
+<div id="scene">
+ <div class="museum">
+  <h1>Our Little Love Museum</h1><div class="subtitle">A MOMENT MADE JUST FOR YOU</div>
+  <div class="characters">
+   <div class="person boy" id="boy"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="leg"></div><div class="leg two"></div><div class="ring">💍</div></div>
+   <div class="person girl"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="leg"></div><div class="leg two"></div></div>
+  </div>
+ </div>
+ <div class="panel" id="question" style="display:none">
+  <h2>Samrin, will you marry me? 💍❤️</h2><p>A little question from Sahid...</p>
+  <button class="yes" onclick="accept()">Yes 💗</button><button class="no" id="no" onclick="moveNo()">No 🙈</button>
+ </div>
+ <div id="start"><div style="font-size:55px">🏛️💗</div><h1>Samrin's Love Museum</h1><p>I made a tiny world for you. Walk into our special moment and discover the surprise waiting inside.</p><button onclick="begin()">Enter the museum ✨</button></div>
+ <div id="final"><div><div style="font-size:64px">🐱💞</div><h2>Forever starts now!</h2><p>Samrin, you make my world brighter.<br>With love, <b>Sahid</b> ❤️</p><button class="yes" onclick="again()">Play our moment again</button></div></div>
+</div>
+<script>
+function begin(){document.getElementById('start').style.display='none';document.getElementById('boy').classList.add('kneel');setTimeout(()=>document.getElementById('question').style.display='block',1200)}
+function moveNo(){let b=document.getElementById('no');b.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*50-25}px)`}
+function accept(){document.getElementById('question').style.display='none';document.getElementById('final').style.display='flex';for(let i=0;i<45;i++){setTimeout(()=>{let h=document.createElement('div');h.className='heart';h.textContent=['♥','💗','💕','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*25)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),5200)},i*90)}}
+function again(){document.getElementById('final').style.display='none';document.getElementById('boy').classList.remove('kneel');document.getElementById('question').style.display='none';document.getElementById('start').style.display='flex'}
+</script></body></html>
